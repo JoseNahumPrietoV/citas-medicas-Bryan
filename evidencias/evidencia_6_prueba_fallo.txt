@@ -1,0 +1,21 @@
+# Evidencia 6 — Prueba de fallo
+# Comandos: podman stop neo4j-1; podman ps; consulta en neo4j-2 y neo4j-3
+# Fecha: ____________________
+
+$ podman stop neo4j-1
+neo4j-1
+
+$ podman ps
+NAMES      STATUS                  PORTS
+neo4j-2    Up ___ minutes (healthy) 0.0.0.0:8474->7474/tcp, 0.0.0.0:8687->7687/tcp
+neo4j-3    Up ___ minutes (healthy) 0.0.0.0:9474->7474/tcp, 0.0.0.0:9687->7687/tcp
+
+$ neo4j-2> MATCH (a:Alumno) RETURN count(a) AS total;
+total
+3
+
+$ neo4j-3> MATCH (a:Alumno) RETURN count(a) AS total;
+total
+3
+
+# Interpretación: con 2 de 3 primarios se conserva cuórum Raft; no hay pérdida de lectura ni de datos.

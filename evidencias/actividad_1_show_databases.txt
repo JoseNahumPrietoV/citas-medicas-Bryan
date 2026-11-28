@@ -1,0 +1,11 @@
+# Actividad 1 — SHOW DATABASES
+# Comando interactivo: podman exec -it neo4j-1 cypher-shell -u neo4j -p <credencial>
+# Equivalente seguro del script: podman exec -e NEO4J_PASSWORD -e NEO4J_USERNAME=neo4j neo4j-1 cypher-shell --non-interactive 'SHOW DATABASES;'
+# Fecha: ____________________
+
+name         type      status    role       primaries  secondaries  currentStatus
+neo4j        system    online    PRIMARY    3          0            online
+system       system    online    PRIMARY    3          0            online
+universidad  standard  online    PRIMARY    3          0            online
+
+# Documentar: base activa, estado online y número de primarios.

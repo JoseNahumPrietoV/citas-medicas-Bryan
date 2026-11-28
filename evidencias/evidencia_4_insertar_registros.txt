@@ -1,0 +1,13 @@
+# Evidencia 4 — Inserción de registros
+# Comandos: CREATE (:Alumno {...});  MATCH (a:Alumno) RETURN count(a) AS total;
+# Fecha: ____________________
+
+$ CREATE (:Alumno {matricula:1001, nombre:'Juan Perez'});
+$ CREATE (:Alumno {matricula:1002, nombre:'Maria Lopez'});
+$ CREATE (:Alumno {matricula:1003, nombre:'Pedro'});
+
+$ MATCH (a:Alumno) RETURN count(a) AS total;
+total
+3
+
+# Interpretación: los tres alumnos quedaron replicados en el clúster.

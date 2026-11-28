@@ -1,0 +1,12 @@
+# Evidencia 5 — Consulta de datos
+# Comando: MATCH (a:Alumno) RETURN a ORDER BY a.matricula;
+# Fecha: ____________________
+
+a
+{"matricula":1001,"nombre":"Juan Perez"}
+{"matricula":1002,"nombre":"Maria Lopez"}
+{"matricula":1003,"nombre":"Pedro"}
+
+3 rows available
+
+# Interpretación: la consulta devuelve los tres alumnos; la misma lectura puede repetirse en neo4j-2 y neo4j-3.

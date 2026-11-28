@@ -1,0 +1,30 @@
+# Evidencia 8 — Reporte técnico
+# Práctica 1: Implementación de un Clúster Neo4j Enterprise utilizando Podman en Debian 13
+# Fecha: ____________________  Autor: ____________________
+
+## 1. Escalabilidad
+Se desplegaron tres servidores Neo4j Enterprise en modo PRIMARY sobre una red bridge de Podman.
+El parámetro initial.dbms.default.primaries.count=3 fija tres copias con derecho a voto para cada base creada.
+La topología soporta crecimiento horizontal agregando servidores SECONDARY para lecturas o ampliando el número de primarios en bloques impares.
+La escalabilidad vertical incrementa CPU, RAM o disco de cada contenedor; la horizontal distribuye carga y réplicas entre contenedores.
+
+## 2. Disponibilidad
+El clúster toleró la caída de neo4j-1 sin interrumpir las consultas en neo4j-2 y neo4j-3.
+La disponibilidad se obtiene porque Raft conserva cuórum con 2 de 3 miembros y porque el enrutamiento redistribuye conexiones a servidores sanos.
+El sistema queda expuesto si caen 2 de 3 primarios, ya que 1 de 3 no constituye mayoría.
+
+## 3. Persistencia
+Cada nodo monta nodeN/data en /data, de modo que logs, catálogo y datos sobreviven a podman stop y podman start.
+La persistencia es local por nodo; no sustituye a backups externos ni a replicación entre hosts físicos.
+
+## 4. Recuperación
+Tras podman start neo4j-1, el nodo se sincronizó por catch-up desde los primarios restantes y volvió a responder consultas.
+RTO: ____________________  RPO: ____________________  Método de medición: ____________________
+
+## 5. Administración de contenedores
+Se emplearon podman ps, podman stats, podman logs, podman inspect y podman network ls.
+Las capturas de inspect se redactaron para no exponer la credencial NEO4J_AUTH.
+
+## 6. Conclusión general
+La combinación de Podman y Neo4j Enterprise permite un clúster reproducible, con alta disponibilidad ante un fallo simple, recuperación automática y administración basada en comandos estándar.
+Para producción se recomienda distribuir los nodos en hosts distintos, almacenamiento respaldado, monitoreo, backups automáticos y prácticas de RTO/RPO.

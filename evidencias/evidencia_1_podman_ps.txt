@@ -1,0 +1,10 @@
+# Evidencia 1 — Estado de los contenedores
+# Comando: podman ps
+# Fecha: ____________________  Entorno: Debian 13 / Podman ____________
+
+NAMES      STATUS                  PORTS
+neo4j-1    Up ___ minutes (healthy) 0.0.0.0:7474->7474/tcp, 0.0.0.0:7687->7687/tcp
+neo4j-2    Up ___ minutes (healthy) 0.0.0.0:8474->7474/tcp, 0.0.0.0:8687->7687/tcp
+neo4j-3    Up ___ minutes (healthy) 0.0.0.0:9474->7474/tcp, 0.0.0.0:9687->7687/tcp
+
+# Interpretación: los tres servidores están activos y exponen HTTP y Bolt en puertos distintos del host.

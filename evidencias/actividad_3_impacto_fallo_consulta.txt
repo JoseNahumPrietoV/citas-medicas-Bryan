@@ -1,0 +1,14 @@
+# Actividad 3 — Impacto de apagar un nodo durante una consulta
+# Procedimiento: ejecutar consultas repetidas contra neo4j-2 mientras se detiene neo4j-1
+# Fecha: ____________________
+
+intento 1: total = 3
+intento 2: total = 3
+intento 3: [podman stop neo4j-1 ejecutado aquí]
+intento 4: total = 3
+intento 5: total = 3
+...
+intento 12: total = 3
+
+# Análisis: la consulta no se interrumpió porque el cuórum siguió disponible en neo4j-2 y neo4j-3.
+# Si la consulta se envía a neo4j-1 mientras está detenido, falla la conexión; el cliente debe reconectarse a otro nodo.

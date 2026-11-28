@@ -1,0 +1,11 @@
+# Actividad 2 — Estadísticas del contenedor
+# Comando: podman stats --no-stream
+# Fecha: ____________________
+
+NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O
+neo4j-1   ______    ______ / ______        ______    ______ / ______   ______ / ______
+neo4j-2   ______    ______ / ______        ______    ______ / ______   ______ / ______
+neo4j-3   ______    ______ / ______        ______    ______ / ______   ______ / ______
+
+# Registrar CPU, memoria y uso de red de cada nodo.
+# Repetir la medición antes y después de podman stop neo4j-1 para observar el cambio de carga.

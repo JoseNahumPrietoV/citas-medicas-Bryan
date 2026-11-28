@@ -1,0 +1,9 @@
+# Evidencia 2 — Red privada del clúster
+# Comando: podman network ls
+# Fecha: ____________________
+
+NETWORK ID      NAME           DRIVER     SCOPE
+______________  neo4j-cluster  bridge     ______________
+
+# Comando complementario: podman network inspect neo4j-cluster
+# Interpretación: los tres contenedores comparten la red neo4j-cluster y se resuelven por hostname.

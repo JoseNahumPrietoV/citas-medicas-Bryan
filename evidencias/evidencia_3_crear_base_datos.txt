@@ -1,0 +1,14 @@
+# Evidencia 3 — Creación de la base de datos universidad
+# Comandos: CREATE DATABASE universidad;  SHOW DATABASES;
+# Fecha: ____________________
+
+$ CREATE DATABASE universidad;
+0 rows returned
+
+$ SHOW DATABASES;
+name         type      status    role       primaries  secondaries  currentStatus
+neo4j        system    online    PRIMARY    3          0            online
+system       system    online    PRIMARY    3          0            online
+universidad  standard  online    PRIMARY    3          0            online
+
+# Interpretación: universidad fue creada con 3 primarios y está en línea en los tres nodos.

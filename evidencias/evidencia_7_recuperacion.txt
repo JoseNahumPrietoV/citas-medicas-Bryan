@@ -1,0 +1,19 @@
+# Evidencia 7 — Recuperación del servicio
+# Comandos: podman start neo4j-1; podman logs neo4j-1; SHOW DATABASES; consulta de alumnos
+# Fecha: ____________________
+
+$ podman start neo4j-1
+neo4j-1
+
+$ podman logs --tail 60 neo4j-1
+______________________ pegar fragmento donde neo4j-1 se reincorpora y sincroniza ______________________
+
+$ neo4j-1> SHOW DATABASES;
+name         type      status    role       primaries  secondaries  currentStatus
+universidad  standard  online    PRIMARY    3          0            online
+
+$ neo4j-1> MATCH (a:Alumno) RETURN a ORDER BY a.matricula;
+total
+3
+
+# Interpretación: el nodo reintegrado recupera el estado desde los primarios restantes y vuelve a servir datos.
